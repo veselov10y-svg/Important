@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>LITTLE WORLD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 42%,#263c54,#17263a 48%,#0d1522);color:#f5f8fc;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#enter{position:absolute;opacity:0;pointer-events:none}
+.start{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#304961,#17283c 48%,#0b1320);text-align:center;padding:25px}
+.logo{font-size:clamp(38px,8vw,76px);font-weight:950;letter-spacing:.11em}.logo span{color:#b9eaff}
+.tag{margin:18px 0 34px;color:#c1d1e0;letter-spacing:.16em;text-transform:uppercase;font-size:11px}
+.play{display:inline-block;border:1px solid #d4f2ff;background:linear-gradient(#e9f8ff,#9edcff);color:#14263a;font-weight:900;letter-spacing:.12em;padding:16px 62px;border-radius:8px;cursor:pointer;box-shadow:0 8px 32px #8bd9ff40}
+.note{color:#8fa5ba;font-size:12px;margin-top:18px}
+.lobby{display:none;min-height:100vh;position:relative;overflow:hidden}
+#enter:checked~.start{display:none}
+#enter:checked~.lobby{display:block}
+.top{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,68px);border-bottom:1px solid #ffffff12;background:#0a1422a8}
+.brand{font-weight:950;letter-spacing:.13em}.brand span{color:#bdeaff}.status{font-size:10px;color:#b4c6d7;letter-spacing:.13em}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8ee5c0;margin-right:8px}
+.content{max-width:1120px;margin:auto;padding:30px clamp(16px,5vw,60px);display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:30px;align-items:center;min-height:calc(100vh - 70px)}
+.stage{text-align:center;min-height:570px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.eyebrow{font-size:10px;letter-spacing:.22em;color:#9eb5c9}.name{font-size:clamp(36px,5vw,54px);font-weight:900;margin:7px 0 0}.sub{color:#a9bdcf;font-size:13px;margin:5px 0}
+.scene{height:385px;width:min(620px,100%);position:relative;display:grid;place-items:center}
+.glow{position:absolute;bottom:12px;width:min(500px,90vw);height:165px;border-radius:50%;background:radial-gradient(ellipse,#a8e5ff45,#77caff17 48%,transparent 72%);filter:blur(8px)}
+.disc{position:absolute;bottom:34px;width:min(440px,84vw);height:112px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#617f98,#263e56 55%,#142438 78%);border:1px solid #b9eaff80;box-shadow:0 0 0 7px #a6e4ff0b,0 0 35px #8bdcff40,inset 0 8px 24px #d6f4ff25,inset 0 -20px 28px #071321aa}
+.disc:after{content:"";position:absolute;inset:12px 22px;border:1px solid #c9efff45;border-radius:50%}
+.pet{position:absolute;bottom:95px;width:min(420px,94vw);height:auto;filter:drop-shadow(0 22px 18px #07111d70);overflow:visible}
+.body{transform-origin:250px 315px;animation:breathe 3.4s ease-in-out infinite}.head{transform-origin:253px 205px;animation:look 12s ease-in-out infinite}.tail{transform-origin:125px 285px;animation:tail 5s ease-in-out infinite}.tongue{transform-origin:255px 260px;animation:pant 1.25s ease-in-out infinite}.lid{animation:blink 5s infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-3px) scaleY(1.012)}}
+@keyframes pant{0%,100%{transform:scaleY(.94)}50%{transform:scaleY(1.08) translateY(2px)}}
+@keyframes blink{0%,44%,48%,100%{opacity:0}46%{opacity:1}75%{opacity:0}76%{opacity:1}77%{opacity:0}}
+@keyframes look{0%,15%,25%,58%,68%,100%{transform:rotate(0)}19%,22%{transform:rotate(-3deg) translateX(-4px)}62%,65%{transform:rotate(3deg) translateX(4px)}}
+@keyframes tail{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
+.panel{background:#13243bd9;border:1px solid #ffffff1c;border-radius:13px;padding:20px;box-shadow:0 18px 55px #0002}
+.label{font-size:10px;color:#91a9be;letter-spacing:.18em;margin-bottom:13px}.petcard{display:flex;align-items:center;gap:12px;padding:11px;background:#ffffff09;border:1px solid #ffffff12;border-radius:9px}.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#e5f8ff,#8bb9d1);font-size:25px}.ct{font-weight:800;font-size:14px}.cs{font-size:11px;color:#9db2c5;margin-top:3px}.tip{font-size:11px;line-height:1.55;color:#9aafc2;margin-top:19px;padding-top:15px;border-top:1px solid #ffffff15}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.action{border:1px solid #b9eaff55;color:#eaf8ff;background:#b5eaff12;padding:12px 18px;border-radius:7px;font-weight:750;font-size:11px;letter-spacing:.06em}.primary{background:#d8f3ff;color:#152b40;border-color:#d8f3ff}
+.footer{text-align:center;color:#70869b;font-size:10px;letter-spacing:.1em;padding:18px}
+@media(max-width:740px){.content{display:flex;flex-direction:column;gap:12px;padding-top:22px}.stage{min-height:500px;width:100%}.scene{height:315px}.pet{width:min(360px,94vw);bottom:78px}.disc{height:88px;bottom:25px}.glow{height:135px;bottom:3px}.panel{width:100%;max-width:430px;padding:15px}.tip{display:none}.label{margin-bottom:9px}.footer{padding-bottom:15px}}
+
+/* 3D-питомец и погода */
+.scene{isolation:isolate;overflow:hidden;border-radius:24px;background:radial-gradient(ellipse at 50% 58%,#9fc8df25,transparent 62%)}
+#pet3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;touch-action:pan-y}
+#fallbackPet{position:absolute;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);width:210px;height:245px;display:none;filter:drop-shadow(0 20px 18px #07111d88);pointer-events:none}
+.furball{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff 0,#f4fbff 38%,#c2d8e5 100%);box-shadow:inset -12px -14px 20px #91afc455, inset 8px 8px 16px #fff}
+.furbody{width:154px;height:135px;left:28px;bottom:12px}.furhead{width:150px;height:142px;left:30px;top:20px;animation:floatHead 3s ease-in-out infinite}.furear{width:40px;height:76px;top:0;border-radius:60% 60% 25% 25%;background:linear-gradient(90deg,#f7c3d0,#fff 65%);z-index:-1}.furear.left{left:25px;transform:rotate(-22deg)}.furear.right{right:25px;transform:rotate(22deg)}.eye{position:absolute;top:62px;width:13px;height:18px;border-radius:50%;background:#263b50;box-shadow:inset 3px 3px 0 #fff}.eye.left{left:42px}.eye.right{right:42px}.muzzle{position:absolute;left:48px;top:82px;width:54px;height:39px;border-radius:50%;background:#fff}.nose{position:absolute;left:21px;top:8px;width:13px;height:9px;border-radius:50%;background:#344b60}.mouth{position:absolute;left:24px;top:19px;width:8px;height:8px;border-bottom:2px solid #71899a;border-radius:50%}.scarf{position:absolute;z-index:2;left:36px;top:133px;width:138px;height:20px;border-radius:50%;background:linear-gradient(#b8eaff,#65afd4);box-shadow:0 5px 9px #07111d44}.paw{position:absolute;bottom:0;width:46px;height:32px;border-radius:50%;background:linear-gradient(145deg,#fff,#c6dbe7)}.paw.left{left:37px}.paw.right{right:37px}.tailball{position:absolute;left:2px;bottom:40px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#c5dce8);animation:tailWag 1.8s ease-in-out infinite}@keyframes floatHead{50%{transform:translateY(-5px) rotate(2deg)}}@keyframes tailWag{50%{transform:rotate(25deg)}}
+.weatherfx{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}.weatherfx i{position:absolute;top:-12px;width:5px;height:5px;border-radius:50%;background:#effaff;box-shadow:0 0 7px #d8f5ff;animation:fall linear infinite}.weatherfx.rain i{width:2px;height:17px;border-radius:3px;background:#8dc8f5;box-shadow:none;animation-name:rainfall}@keyframes fall{to{transform:translate3d(35px,340px,0) rotate(180deg)}}@keyframes rainfall{to{transform:translate3d(-28px,360px,0)}}
+.scene.weather-sun{background:radial-gradient(ellipse at 50% 38%,#ffe6a044,transparent 65%)}.scene.weather-rain{background:radial-gradient(ellipse at 50% 45%,#6ca4d433,transparent 70%)}.scene.weather-cloud{background:radial-gradient(ellipse at 50% 40%,#b7c7d633,transparent 70%)}
+.weather{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:2px 0 16px}
+.weather button{border:1px solid #b9eaff42;background:#ffffff0b;color:#dceefa;border-radius:999px;padding:8px 12px;font-size:10px;font-weight:800;letter-spacing:.05em;cursor:pointer}
+.weather button.active{background:#d8f3ff;color:#152b40;border-color:#d8f3ff}
+#weatherName{color:#c3e8fa;font-size:11px;letter-spacing:.12em;margin-top:3px}
+.action:active,.weather button:active{transform:translateY(1px)}
+@media(max-width:740px){.scene{height:315px}}
+
+</style>
+</head>
+<body>
+<input type="checkbox" id="enter">
+<section class="start">
+ <div><div class="logo">LITTLE <span>WORLD</span></div><div class="tag">A TINY WORLD OF YOUR OWN</div><label class="play" for="enter">ИГРАТЬ</label><div class="note">Твой маленький мир уже ждёт тебя</div></div>
+</section>
+<main class="lobby">
+ <header class="top"><div class="brand">LITTLE <span>WORLD</span></div><div class="status"><i class="dot"></i>МИР АКТИВЕН</div></header>
+ <div class="content">
+  <section class="stage">
+   <div class="eyebrow">ТВОЙ ПЕРВЫЙ ПИТОМЕЦ</div><h1 class="name">Снежок</h1><p class="sub">Любит прохладу, снег и внимание</p>
+   <div class="scene"><div class="glow"></div><div class="disc"></div>
+   <canvas id="pet3d" aria-label="Объёмный 3D-питомец"></canvas><div id="fallbackPet" aria-label="Питомец Снежок"><div class="tailball"></div><div class="furball furbody"></div><div class="furball furhead"><div class="furear left"></div><div class="furear right"></div><div class="eye left"></div><div class="eye right"></div><div class="muzzle"><div class="nose"></div><div class="mouth"></div></div></div><div class="scarf"></div><div class="paw left"></div><div class="paw right"></div></div><div class="weatherfx" id="weatherFx"></div></div>
+   <div id="weatherName">❄ СНЕГОПАД</div>
+   <div class="weather" aria-label="Выбор погоды">
+    <button class="active" data-weather="snow">❄ СНЕГ</button><button data-weather="rain">☔ ДОЖДЬ</button><button data-weather="sun">☀ ЯСНО</button><button data-weather="cloud">☁ ОБЛАЧНО</button>
+   </div>
+   <div class="actions"><button class="action primary" id="petButton" type="button">ПОГЛАДИТЬ</button><button class="action" id="profileButton" type="button">ПРОФИЛЬ ПИТОМЦА</button></div>
+  </section>
+  <aside class="panel"><div class="label">ТВОЙ ПИТОМЕЦ</div><div class="petcard"><div class="avatar">❄️</div><div><div class="ct">Снежок</div><div class="cs">Маленький снежный комочек</div></div></div><div class="tip">Снежок уже освоился в своём новом мире. Он поглядывает по сторонам и ждёт, когда ты с ним поиграешь.</div></aside>
+ </div><div class="footer">LITTLE WORLD · YOUR WORLD, YOUR STORY</div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.128.0/three.min.js"></script>
+<script>if(typeof THREE==='undefined'){document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>');}</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+
+const canvas=document.querySelector('#pet3d');
+const fallback=document.querySelector('#fallbackPet');
+const weatherFx=document.querySelector('#weatherFx');
+let fallbackMode=false;
+function buildFallback(){canvas.style.display='none';fallback.style.display='block';weatherFx.innerHTML='';for(let i=0;i<65;i++){const dot=document.createElement('i');dot.style.left=(Math.random()*100)+'%';dot.style.animationDuration=(2+Math.random()*4)+'s';dot.style.animationDelay=(-Math.random()*5)+'s';weatherFx.appendChild(dot);}}
+if(typeof THREE==='undefined' || !window.WebGLRenderingContext || !canvas.getContext('webgl')){fallbackMode=true;buildFallback();}else{
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0x17283c,8,18);
+const camera=new THREE.PerspectiveCamera(32,1,.1,100);
+camera.position.set(0,2.15,8.4); camera.lookAt(0,1.55,0);
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.18;
+scene.add(new THREE.HemisphereLight(0xeaf8ff,0x52677b,2.0));
+const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(-3,6,5);scene.add(key);
+const rim=new THREE.PointLight(0x9edfff,28,12);rim.position.set(3,3,-2);scene.add(rim);
+const fill=new THREE.PointLight(0xffdce8,8,8);fill.position.set(-3,1,3);scene.add(fill);
+const mat=(color,rough=.62,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+const white=mat(0xf4fbff,.72), snow=mat(0xe5f3fa,.8), pink=mat(0xe9a8bd,.58), dark=mat(0x263b50,.34), shine=new THREE.MeshBasicMaterial({color:0xffffff});
+const pet=new THREE.Group();scene.add(pet);
+const torso=new THREE.Group();pet.add(torso);
+function ball(parent,material,pos,scale,seg=32){const m=new THREE.Mesh(new THREE.SphereGeometry(1,seg,seg),material);m.position.set(...pos);m.scale.set(...scale);parent.add(m);return m;}
+// Пухлое тело, голова и лапки — настоящая геометрия Three.js
+ball(torso,snow,[0,1.02,0],[.83,.82,.67]);
+const head=new THREE.Group();head.position.set(0,2.02,.03);torso.add(head);
+ball(head,white,[0,0,0],[.88,.83,.72]);
+// Щёчки
+ball(head,white,[-.57,-.23,.42],[.34,.27,.25]);ball(head,white,[.57,-.23,.42],[.34,.27,.25]);
+// Ушки
+for(const side of [-1,1]){const ear=ball(head,white,[side*.57,.69,-.01],[.25,.52,.22]);ear.rotation.z=-side*.28;const inner=ball(head,pink,[side*.58,.69,.185],[.135,.34,.055]);inner.rotation.z=-side*.28;}
+// Глаза и блики
+for(const side of [-1,1]){ball(head,dark,[side*.31,.06,.65],[.095,.13,.07]);ball(head,shine,[side*.285,.105,.711],[.032,.04,.018]);}
+// Мордочка, нос и улыбка
+ball(head,white,[0,-.25,.63],[.34,.24,.22]);
+const nose=ball(head,mat(0x344b60,.3),[0,-.17,.835],[.105,.075,.055]);
+// Улыбка тонкой дугой
+const smilePts=[];for(let i=0;i<=18;i++){const a=Math.PI*.12+i/18*Math.PI*.76;smilePts.push(new THREE.Vector3(Math.cos(a)*.19,-.34-Math.sin(a)*.095,.817));}
+const smile=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(smilePts),24,.012,6,false),mat(0x647d8f));head.add(smile);
+// Нежный шарфик
+const scarf=ball(torso,mat(0x9edcf4,.48),[0,1.53,.05],[.66,.13,.62]);
+const scarfTail=ball(torso,mat(0x8bc9e8,.5),[.48,1.38,.47],[.16,.36,.12]);scarfTail.rotation.z=-.35;
+// Лапки
+const legs=[];for(const x of [-.48,.48]){const leg=ball(torso,white,[x,.42,.12],[.24,.42,.27]);legs.push(leg);ball(torso,snow,[x,.17,.18],[.27,.15,.3]);}
+// Пушистый хвостик сзади
+const tailPivot=new THREE.Group();tailPivot.position.set(-.72,1.25,-.28);torso.add(tailPivot);ball(tailPivot,white,[-.18,.02,-.1],[.34,.32,.31]);
+// Несколько декоративных снежных искорок
+const sparkMat=new THREE.MeshBasicMaterial({color:0xdaf5ff});
+for(let i=0;i<8;i++){const a=new THREE.Mesh(new THREE.SphereGeometry(.025,8,8),sparkMat);a.position.set(Math.sin(i*2.4)*1.45,1.1+(i%4)*.48,Math.cos(i*1.7)*.45);pet.add(a);}
+
+
+// Загружаем нового пушистого 3D-питомца из отдельного GLB-файла.
+let importedCreature=null;
+if (THREE.GLTFLoader) {
+ const loader=new THREE.GLTFLoader();
+ loader.load('./cute_fluffy_creature.glb', gltf=>{
+   importedCreature=gltf.scene;
+   // Исходная модель создана с осью Z вверх; Three.js использует Y вверх.
+   importedCreature.rotation.x=-Math.PI/2;
+   const bounds=new THREE.Box3().setFromObject(importedCreature);
+   const size=bounds.getSize(new THREE.Vector3());
+   const center=bounds.getCenter(new THREE.Vector3());
+   importedCreature.position.sub(center);
+   const maxDim=Math.max(size.x,size.y,size.z)||1;
+   importedCreature.scale.setScalar(2.65/maxDim);
+   importedCreature.position.y=1.38;
+   pet.add(importedCreature);
+   torso.visible=false;
+ }, undefined, err=>{
+   console.warn('GLB не загрузился, оставляем встроенного питомца:',err);
+ });
+} else {
+ console.warn('GLTFLoader не загрузился, оставляем встроенного питомца.');
+}
+
+// Частицы погоды: один лёгкий буфер, переиспользуем координаты
+const COUNT=460, positions=new Float32Array(COUNT*3), speeds=new Float32Array(COUNT), sizes=new Float32Array(COUNT);
+for(let i=0;i<COUNT;i++){positions[i*3]=(Math.random()-.5)*8;positions[i*3+1]=Math.random()*6;positions[i*3+2]=(Math.random()-.5)*4;speeds[i]=.7+Math.random()*1.5;sizes[i]=.025+Math.random()*.035;}
+const weatherGeo=new THREE.BufferGeometry();weatherGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+const weatherMat=new THREE.PointsMaterial({color:0xeaf8ff,size:.055,transparent:true,opacity:.9,depthWrite:false,sizeAttenuation:true});
+const particles=new THREE.Points(weatherGeo,weatherMat);scene.add(particles);
+let weather='snow', elapsed=0, petting=0;
+const weatherLabels={snow:'❄ СНЕГОПАД',rain:'☔ ДОЖДЬ',sun:'☀ ЯСНАЯ ПОГОДА',cloud:'☁ ОБЛАЧНО'};
+function setWeather(type){weather=type;document.querySelector('#weatherName').textContent=weatherLabels[type];document.querySelector('.scene').className='scene weather-'+type;weatherFx.className='weatherfx '+(type==='rain'?'rain':'');weatherFx.innerHTML='';if(type==='snow'||type==='rain'){for(let i=0;i<65;i++){const dot=document.createElement('i');dot.style.left=(Math.random()*100)+'%';dot.style.animationDuration=(type==='rain'?'.55':'3.2')+Math.random()*(type==='rain'?.65:3)+'s';dot.style.animationDelay=(-Math.random()*5)+'s';weatherFx.appendChild(dot);}}document.querySelectorAll('[data-weather]').forEach(b=>b.classList.toggle('active',b.dataset.weather===type));
+ if(type==='snow'){weatherMat.color.set(0xeaf8ff);weatherMat.size=.055;weatherMat.opacity=.92;particles.visible=true;scene.fog.color.set(0x17283c);key.intensity=2.4;}
+ if(type==='rain'){weatherMat.color.set(0x9bc9ef);weatherMat.size=.035;weatherMat.opacity=.8;particles.visible=true;scene.fog.color.set(0x17283c);key.intensity=1.3;}
+ if(type==='sun'){particles.visible=false;scene.fog.color.set(0x253c50);key.intensity=3.4;rim.color.set(0xffd58a);}
+ if(type==='cloud'){particles.visible=false;scene.fog.color.set(0x202f40);key.intensity=1.45;rim.color.set(0x9edfff);}
+ if(type!=='sun')rim.color.set(0x9edfff);
+}
+document.querySelectorAll('[data-weather]').forEach(b=>b.addEventListener('click',()=>setWeather(b.dataset.weather)));
+document.querySelector('#petButton').addEventListener('click',()=>{petting=1.2;document.querySelector('#petButton').textContent='СНЕЖОК ДОВОЛЕН!';setTimeout(()=>document.querySelector('#petButton').textContent='ПОГЛАДИТЬ',1100);});
+document.querySelector('#profileButton').addEventListener('click',()=>{const panel=document.querySelector('.panel');panel.animate([{transform:'scale(1)'},{transform:'scale(1.035)'},{transform:'scale(1)'}],{duration:420});});
+function resize(){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(canvas);resize();
+const clock=new THREE.Clock();
+renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;
+ torso.position.y=Math.sin(elapsed*2.1)*.045+(petting>0?Math.sin(elapsed*18)*.06:0);
+ head.rotation.z=Math.sin(elapsed*.8)*.035+(petting>0?Math.sin(elapsed*14)*.08:0);
+ tailPivot.rotation.y=Math.sin(elapsed*3.2)*.42;tailPivot.rotation.z=Math.sin(elapsed*2.5)*.15;
+ legs.forEach((l,i)=>{l.rotation.z=Math.sin(elapsed*2.1+i*Math.PI)*.035;});
+ pet.rotation.y=Math.sin(elapsed*.42)*.09;\n if(importedCreature){importedCreature.position.y=1.38+Math.sin(elapsed*2.0)*.045+(petting>0?Math.sin(elapsed*15)*.045:0); importedCreature.rotation.z=Math.sin(elapsed*1.7)*.018;}
+ if(petting>0)petting=Math.max(0,petting-dt);
+ const p=weatherGeo.attributes.position.array;
+ for(let i=0;i<COUNT;i++){let j=i*3;p[j+1]-=speeds[i]*dt*(weather==='rain'?3.4:1);p[j]+=(weather==='snow'?Math.sin(elapsed+i)*.0018:0);if(p[j+1]<-.3){p[j+1]=6+Math.random()*1.5;p[j]=(Math.random()-.5)*8;p[j+2]=(Math.random()-.5)*4;}}
+ weatherGeo.attributes.position.needsUpdate=true;
+ if(weather==='rain')particles.rotation.z=.08;
+ else particles.rotation.z=Math.sin(elapsed*.15)*.025;
+ renderer.render(scene,camera);
+});
+}
+// Обработчики погоды работают и при резервном режиме без WebGL/библиотеки
+document.querySelectorAll('[data-weather]').forEach(b=>b.addEventListener('click',()=>{if(fallbackMode){const t=b.dataset.weather;document.querySelector('#weatherName').textContent=weatherLabelsFallback[t];document.querySelectorAll('[data-weather]').forEach(x=>x.classList.toggle('active',x===b));document.querySelector('.scene').className='scene weather-'+t;weatherFx.className='weatherfx '+(t==='rain'?'rain':'');weatherFx.innerHTML='';if(t==='snow'||t==='rain'){for(let i=0;i<65;i++){const d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.animationDuration=(t==='rain'?.6:3)+Math.random()*2+'s';d.style.animationDelay=-Math.random()*5+'s';weatherFx.appendChild(d);}}}}));
+const weatherLabelsFallback={snow:'❄ СНЕГОПАД',rain:'☔ ДОЖДЬ',sun:'☀ ЯСНАЯ ПОГОДА',cloud:'☁ ОБЛАЧНО'};
+document.querySelector('#petButton').addEventListener('click',()=>{fallback.animate([{transform:'translateX(-50%) scale(1)'},{transform:'translateX(-50%) scale(1.07)'},{transform:'translateX(-50%) scale(1)'}],{duration:500});});
+</script>
+
+
+<style>
+/* Надёжный видимый резервный питомец: остаётся виден, даже если WebGL недоступен */
+#fallbackPet{display:block;z-index:1;}
+#pet3d{z-index:2;pointer-events:none;background:transparent;}
+#weatherFx{z-index:4;}
+</style>
+<script>
+/* Независимое управление интерфейсом. Работает даже если Three.js не загрузился. */
+(function(){
+  const $=(s)=>document.querySelector(s);
+  const labels={snow:'❄ СНЕГОПАД',rain:'☔ ДОЖДЬ',sun:'☀ ЯСНАЯ ПОГОДА',cloud:'☁ ОБЛАЧНО'};
+  function particles(type){
+    const fx=$('#weatherFx'); if(!fx)return;
+    fx.className='weatherfx '+(type==='rain'?'rain':''); fx.innerHTML='';
+    if(type==='snow'||type==='rain'){
+      for(let i=0;i<65;i++){
+        const d=document.createElement('i'); d.style.left=(Math.random()*100)+'%';
+        d.style.animationDuration=(type==='rain'?.65:3.2)+Math.random()*(type==='rain'?.65:2.8)+'s';
+        d.style.animationDelay=(-Math.random()*5)+'s'; fx.appendChild(d);
+      }
+    }
+  }
+  function chooseWeather(type){
+    if(!labels[type])return;
+    const scene=$('.scene'); if(scene)scene.className='scene weather-'+type;
+    const name=$('#weatherName'); if(name)name.textContent=labels[type];
+    document.querySelectorAll('[data-weather]').forEach(b=>b.classList.toggle('active',b.dataset.weather===type));
+    particles(type);
+  }
+  document.addEventListener('click',function(e){
+    const weather=e.target.closest('[data-weather]');
+    if(weather){e.preventDefault();e.stopImmediatePropagation();chooseWeather(weather.dataset.weather);return;}
+    const pet=e.target.closest('#petButton');
+    if(pet){e.preventDefault();e.stopImmediatePropagation();pet.textContent='СНЕЖОК ДОВОЛЕН!';
+      const f=$('#fallbackPet'); if(f){f.animate([{transform:'translateX(-50%) scale(1)'},{transform:'translateX(-50%) scale(1.09)'},{transform:'translateX(-50%) scale(1)'}],{duration:650});}
+      setTimeout(()=>{pet.textContent='ПОГЛАДИТЬ';},1200);return;}
+    const profile=e.target.closest('#profileButton');
+    if(profile){e.preventDefault();e.stopImmediatePropagation();const panel=$('.panel');if(panel)panel.animate([{transform:'scale(1)'},{transform:'scale(1.035)'},{transform:'scale(1)'}],{duration:420});}
+  },true);
+  chooseWeather('snow');
+})();
+</script>
+
+</body>
+</html>
